@@ -1,0 +1,19 @@
+[package]
+name = "pyo3-xet-cdc-audit"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Offline read-only FastCDC v2020 + BLAKE3 content-defined chunking and deduplication auditor exposed via PyO3."
+
+[lib]
+name = "_core"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+extension-module = ["dep:pyo3", "pyo3/extension-module"]
+
+[dependencies]
+blake3 = "1.8"
+fastcdc = "5.0"
+pyo3 = { version = "0.24", optional = true }

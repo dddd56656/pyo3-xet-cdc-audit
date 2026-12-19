@@ -1,0 +1,29 @@
+[build-system]
+requires = ["maturin>=1.8,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "pyo3-xet-cdc-audit"
+version = "0.1.0"
+description = "Offline read-only FastCDC v2020 + BLAKE3 deduplication auditor inspired by Xet-optimized container images"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: System :: Archiving",
+    "Topic :: Utilities",
+]
+
+[project.scripts]
+xet-cdc-audit = "pyo3_xet_cdc_audit.cli:main"
+
+[tool.maturin]
+python-source = "python"
+module-name = "pyo3_xet_cdc_audit._core"
+features = ["extension-module"]
